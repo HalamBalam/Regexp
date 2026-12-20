@@ -37,7 +37,10 @@ result_indices = {}
 result_list = contacts_list[0:1]
 
 for contact in contacts_list[1:]:
-  fio = " ".join(contact[:3]).split(" ")
+  fio = " ".join(contact[:3]).split()
+  fio = [p for p in fio if p]  # убираем пустые строки
+  fio += ["", "", ""]  # дополняем до 3 элементов
+
   if fio[2]:
     contact_key = (fio[0], fio[1], fio[2])
   else:
